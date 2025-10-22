@@ -3,8 +3,8 @@ import React, { useRef, useState } from "react";
 function LandingPage() {
   const imageInputRef = useRef(null);
   const videoInputRef = useRef(null);
-  const [preview, setPreview] = useState(null); // store the uploaded file preview
-  const [fileType, setFileType] = useState(null); // track whether it's image or video
+  const [preview, setPreview] = useState(null);
+  const [fileType, setFileType] = useState(null);
 
   const handleImageUpload = () => {
     imageInputRef.current.click();
@@ -21,6 +21,10 @@ function LandingPage() {
       setPreview(fileURL);
       setFileType(type);
     }
+  };
+
+  const handleProcess = () => {
+    alert("Processing...");
   };
 
   return (
@@ -84,8 +88,13 @@ function LandingPage() {
 
         {/* Process Button */}
         <button
-          onClick={() => alert("Processing...")}
-          className="bg-purple-600 hover:bg-purple-700 px-6 py-3 rounded-lg text-white font-semibold transition"
+          onClick={handleProcess}
+          disabled={!preview}
+          className={`px-6 py-3 rounded-lg font-semibold transition ${
+            preview
+              ? "bg-purple-600 hover:bg-purple-700 text-white cursor-pointer"
+              : "bg-gray-500 text-gray-300 cursor-not-allowed"
+          }`}
         >
           Process
         </button>
